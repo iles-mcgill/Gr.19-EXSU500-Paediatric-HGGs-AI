@@ -20,11 +20,11 @@ Live demo: [Hugging Face Space](https://huggingface.co/spaces/ANSAR181818/exsu50
 
 Labels (BraTS-PEDs): 1 enhancing tumour (ET), 2 non-enhancing tumour (NET), 3 cystic component (CC), 4 peritumoural oedema (ED). Whole tumour (WT) = labels 1-4; tumour core (TC) = ET + NET + CC.
 
-**Threshold baseline.** T2-FLAIR intensities z-scored within the head; one threshold tuned on the training set; largest connected component kept.
+**Threshold baseline.** T2-FLAIR intensities z-scored within the head; one threshold chosen from 15 cut-offs between 0.5 and 4.0 SD on all 179 training patients (selected z = 2.25); largest connected component kept.
 
-**Random forest.** scikit-learn, 50 trees, maximum depth 12, minimum 20 samples per leaf, random seed 42. Nine features per voxel: z-scored intensity of each sequence, its 5 × 5 × 5 neighbourhood mean, and distance from the edge of the head. Training voxels sampled from 60 randomly selected training patients (up to 2,000 voxels per tumour label and 10,000 background voxels per patient); small isolated predictions removed after inference.
+**Random forest.** scikit-learn, 50 trees, maximum depth 12, minimum 20 samples per leaf, random seed 42; hyperparameters fixed in advance. Nine features per voxel: z-scored intensity of each sequence, its 5 × 5 × 5 neighbourhood mean, and distance from the edge of the head. Training voxels sampled from 60 randomly selected training patients (up to 2,000 voxels per tumour label and 10,000 background voxels per patient). Post-processing keeps only the largest connected tumour component, chosen on the validation set (validation WT Dice 0.426 with vs 0.361 without).
 
-**nnU-Net.** nnU-Net v2.8.1, `3d_fullres` configuration, `nnUNetTrainer_100epochs` (100 epochs instead of the default 1,000, to fit free GPU time). nnU-Net's own 5-fold cross-validation was replaced by our split (`splits_final.json`, fold 0: 179 training / 39 validation patients). Predictions use the final checkpoint (`checkpoint_final.pth`) with nnU-Net's default test-time mirroring. Trained on a Google Colab NVIDIA Tesla T4 GPU (PyTorch 2.14.1).
+**nnU-Net.** nnU-Net v2 (the version was not pinned at training time; the saved Colab environment contains 2.8.1), `3d_fullres` configuration, `nnUNetTrainer_100epochs` (100 epochs instead of the default 1,000, to fit free GPU time). nnU-Net's own 5-fold cross-validation was replaced by our split (`splits_final.json`, fold 0: 179 training / 39 validation patients). Predictions use the final checkpoint (`checkpoint_final.pth`) with nnU-Net's default test-time mirroring. Trained on a Google Colab NVIDIA Tesla T4 GPU (PyTorch 2.14.1).
 
 ## Data
 
