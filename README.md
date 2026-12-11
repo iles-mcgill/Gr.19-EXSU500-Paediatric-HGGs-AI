@@ -71,6 +71,7 @@ The split, agreed by the team before any model was trained, is patient-level (on
 2. `notebooks/04_nnunet.ipynb` (GPU runtime, Tesla T4): converts the data to nnU-Net format, writes our split as `splits_final.json`, trains nnU-Net v2 (`3d_fullres`, `nnUNetTrainer_100epochs`, fold 0 = our 179 / 39 split) and predicts the 39 test patients (about 13 s per patient on a T4).
 3. `notebooks/03_baseline_and_random_forest.ipynb` (CPU runtime): threshold baseline (cut-off tuned on the training set) and random forest (trained on voxels from 60 training patients); model choices are made on the validation set only, then a single run on the test set. Cell 15 computes all test metrics (Dice, HD95, 1,000-sample bootstrap 95% CIs, paired Wilcoxon tests) for all three models.
 4. Outputs are written to Google Drive and copied into `results/` (CSVs) and `figures/` (figures).
+5. From the repository root, run `python scripts/05_volume_and_present_only.py` to reproduce Table IV (`results/test_present_only.csv`) and Fig. 6 (`figures/fig_volume_vs_dice.png`) from the saved test results.
 
 The internal test set was evaluated once, after all models were fixed. Software versions: `requirements.txt`; full Colab environment in `environment/`.
 
